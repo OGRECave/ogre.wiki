@@ -302,6 +302,7 @@ Yes, it's a long one. Here is a breakdown of the compositor :
 
 
 There are four target passes in this compositor.
+
 1. Render the skies and then the lights using the render_custom directive (more on this later)
 2. Render the objects that are in the GBuffer render queues but didn't get rendered to the GBuffer
 3. Render the post-GBuffer render queue objects
@@ -588,6 +589,7 @@ Which will cause the binding code to run whenever an instance of this compositor
 
 # Integration in real projects
 The framework that this demo uses was designed to be pluggable into other projects. Some of the design considerations that contribute to that are :
+
 1. The scene setup does not change in any way. You still set the scene up with normal lights and modify their parameters just like you would regularly.
 2. The GBuffer scheme handler and shader generator allow existing materials to work in a deferred shading pipeline unmodified. It might not cover all the cases, but it can.
 3. Easy to integrate - see next section
@@ -598,6 +600,7 @@ The framework that this demo uses was designed to be pluggable into other projec
 The framework created for a demo fits the plugin architecture pretty well. The GBufferSchemeHandler and DeferredLightCompositionPass classes could be instantiated once on plugin setup and registered with ogre's systems. This is not the case currently just to keep the SDK build simpler.
 
 So, the steps are :
+
 1. Register GBufferSchemeHandler and DeferredLightCompositionPass with their respective managers.
 2. Add the GBuffer and ShowLit compositors to the viewports you want deferred shaded.
 
@@ -607,6 +610,7 @@ And thats it! In the demo, the DeferredShading class takes care of that.
 
 ## Adapting the framework
 The deferred shading framework in the demo was designed to be usable in real applications. Where would one want to modify it ?
+
 1. GBufferSchemeHandler / MaterialGenerator - support more options out of the box. Skinning, specular maps, and whatever you have in your project that can be solved in a generic fashion.
 2. LightMaterialGenerator - support more lighting options (fog, etc), more shadow types, different shadow techniques (currently using very basic depth shadow mapping)
 3. Tweak the framework to your pipeline - The material inspection relies on naming (among other things) to decide what its looking at. Just modify it to fit your art pipeline's conventions! (For example, how does a texture get flagged as a normal map?)
